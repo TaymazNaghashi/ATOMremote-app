@@ -1,0 +1,133 @@
+/* ATOM remote - the laptop's island, on the phone. Built on the shared kit (kit.css): the same canvas,
+ * surfaces, hairlines and accents as To-do, Habits and Calendar. The one thing that glows is ATOM
+ * working, in the kit's four accents, like the rim of light on the laptop. */
+@property --a { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+:root { --tabbar: 0px; --ai: var(--blue), var(--violet), var(--teal), var(--amber), var(--blue); }
+body { overflow-x: hidden; }
+
+/* ---- top: the island, and settings ------------------------------------------------------ */
+.rtop { position: fixed; top: 0; left: 0; right: 0; z-index: 25; padding: calc(var(--safe-t) + 4px) 8px 8px;
+        background: var(--bg); }
+.rtop-in { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 44px 1fr 44px; align-items: start; gap: 8px; }
+.rtop-side { display: flex; justify-content: flex-end; }
+
+.island { position: relative; justify-self: center; display: flex; align-items: center; gap: 10px; min-height: 48px; min-width: 188px; max-width: 100%;
+          padding: 7px 14px 7px 8px; border-radius: 24px; text-align: left; background: #111114; border: 1px solid var(--line);
+          transition: border-radius .3s var(--ease), transform .1s var(--ease); }
+.island:active { transform: scale(.98); }
+.island[data-state="working"], .island[data-state="confirm"] { width: 100%; border-radius: 18px; padding: 10px 14px 10px 10px; align-items: flex-start; }
+.island[data-state="done"], .island[data-state="error"] { width: 100%; border-radius: 18px; }
+.island-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.island-title { font-size: 15px; font-weight: 600; letter-spacing: -0.012em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.island-sub { display: flex; align-items: center; gap: 6px; font: 500 12px var(--mono); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.island-sub::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--text-4); flex: none; }
+.island[data-online="yes"] .island-sub::before { background: var(--teal); }
+.island[data-online="off"] .island-sub::before { background: var(--amber); }
+.island-steps { display: none; font: 500 12.5px/1.4 var(--mono); color: var(--text-2); white-space: normal; overflow-wrap: anywhere; }
+.island[data-state="working"] .island-steps, .island[data-state="confirm"] .island-steps { display: block; }
+.island[data-state="working"] .island-sub, .island[data-state="confirm"] .island-sub { display: none; }
+.island-mark { width: 28px; height: 28px; border-radius: 50%; flex: none; display: none; place-items: center; color: #09090b; font-weight: 700; }
+.island-mark .i { width: 15px; height: 15px; stroke-width: 2.6; }
+.island[data-state="done"] .island-mark { display: grid; background: var(--teal); }
+.island[data-state="error"] .island-mark { display: grid; background: var(--red); }
+.island[data-state="confirm"] .island-mark { display: grid; background: var(--amber); }
+.island[data-state="working"] ~ .rtop-side, .island[data-state="confirm"] ~ .rtop-side,
+.island[data-state="done"] ~ .rtop-side, .island[data-state="error"] ~ .rtop-side { visibility: hidden; }
+.rtop-in:has(.island:not([data-state="idle"])) { grid-template-columns: 0 1fr 0; gap: 0; }
+
+/* the orb: ATOM's mark, still when idle, turning while it works */
+.orb { position: relative; width: 32px; height: 32px; flex: none; border-radius: 50%;
+       background: conic-gradient(from var(--a), var(--ai)); }
+.orb::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: #111114; }
+.island[data-state="working"] .orb, .island[data-state="confirm"] .orb { animation: spin 2.4s linear infinite; }
+
+/* while ATOM works: a turning rim around the island and, faintly, around the screen */
+.island .ring { position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; opacity: 0; pointer-events: none;
+  background: conic-gradient(from var(--a), var(--ai));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity .4s var(--ease); animation: spin 3s linear infinite; }
+.island[data-state="working"] .ring, .island[data-state="confirm"] .ring { opacity: 1; }
+#edge-glow { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease);
+  border-radius: 44px; padding: 2px; background: conic-gradient(from var(--a), var(--ai));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: blur(4px); animation: spin 4s linear infinite; }
+#edge-glow.on { opacity: .7; }
+@keyframes spin { to { --a: 360deg; } }
+
+/* ---- feed --------------------------------------------------------------------------------- */
+body { height: 100%; }
+.feed { max-width: 560px; margin: 0 auto; min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px;
+        padding: calc(var(--safe-t) + 76px) var(--side) calc(var(--rdock, 132px) + 16px); }
+.welcome { margin: auto 0 0; padding: 0 2px 4px; }
+.welcome h1 { margin: 0 0 8px; font: 650 28px/1.15 var(--font); letter-spacing: -0.03em; }
+.welcome p { margin: 0; color: var(--text-2); font-size: 15.5px; line-height: 1.45; }
+.welcome .btn { margin-top: 20px; }
+.ex { display: flex; flex-direction: column; gap: 8px; }
+.me { align-self: flex-end; max-width: 84%; display: flex; gap: 8px; padding: 10px 14px; border-radius: 18px 18px 6px 18px;
+      background: var(--text); color: #09090b; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.me .vmark { display: grid; place-items: center; flex: none; padding-top: 2px; opacity: .6; }
+.me .vmark .i { width: 15px; height: 15px; }
+.me.pending { align-items: center; color: #3f3f46; }
+.me .vbars { display: inline-flex; align-items: center; gap: 2px; height: 14px; }
+.me .vbars i { width: 3px; height: 100%; border-radius: 2px; background: #52525b; animation: vb .9s ease-in-out infinite; }
+.me .vbars i:nth-child(2) { animation-delay: -.15s; } .me .vbars i:nth-child(3) { animation-delay: -.3s; }
+.me .vbars i:nth-child(4) { animation-delay: -.45s; } .me .vbars i:nth-child(5) { animation-delay: -.6s; }
+@keyframes vb { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+
+.reply { align-self: flex-start; max-width: 92%; min-width: 160px; padding: 12px 14px; border-radius: 6px 18px 18px 18px;
+         background: var(--surface); border: 1px solid var(--line); }
+.reply .head { display: flex; align-items: center; gap: 8px; font: 500 12px var(--mono); color: var(--text-3); margin-bottom: 6px; }
+.reply .head .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-4); flex: none; }
+.reply.running .head .dot { width: 9px; height: 9px; background: conic-gradient(from var(--a), var(--ai)); animation: spin 1.2s linear infinite; }
+.reply.done .head .dot { background: var(--teal); }
+.reply.confirm .head .dot { background: var(--amber); }
+.reply.error .head .dot, .reply.denied .head .dot, .reply.expired .head .dot, .reply.off .head .dot, .reply.stopped .head .dot { background: var(--red); }
+.reply .msg { font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+.reply.running .msg { color: var(--text-2); }
+.reply .note { font-size: 14px; color: var(--text-2); margin-top: 8px; }
+.reply .steps { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.reply .steps li { display: flex; gap: 8px; font: 500 12.5px/1.4 var(--mono); color: var(--text-3); }
+.reply .steps li::before { content: "›"; color: var(--text-4); }
+.reply .actions { display: flex; gap: 8px; margin-top: 12px; }
+.reply .actions .btn { flex: 1; height: 40px; }
+.reply .actions .btn.stop { flex: 0 0 auto; }
+.reply code { display: block; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line);
+              font: 12.5px/1.45 var(--mono); color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---- dock: suggestions and the command field, riding on the keyboard ----------------------- */
+.rdock { position: fixed; left: 0; right: 0; bottom: var(--kb, 0px); z-index: 30; padding: 8px 0 calc(var(--tb-safe) + 6px); background: var(--bg); }
+body.kb-open .rdock { padding-bottom: 8px; }
+.rdock::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 28px; pointer-events: none; background: linear-gradient(transparent, var(--bg)); }
+.rdock-in { max-width: 560px; margin: 0 auto; }
+.rchips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 var(--side) 10px; scroll-padding: 0 var(--side); }
+.rchips::-webkit-scrollbar { display: none; }
+.rchips button { flex: none; height: 36px; padding: 0 14px; border-radius: 18px; font-size: 14px; font-weight: 500; color: var(--text-2);
+                 background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line-hi); transition: transform .1s var(--ease), color .15s; }
+.rchips button:active { transform: scale(.96); color: var(--text); }
+.rcomposer { display: flex; align-items: flex-end; gap: 6px; margin: 0 var(--side); padding: 6px 6px 6px 16px; min-height: 52px; border-radius: 26px;
+             background: #121215; border: 1px solid var(--line); transition: border-color .15s, box-shadow .15s; }
+.rcomposer:focus-within { border-color: var(--line-hi); }
+.rcomposer textarea { flex: 1; min-width: 0; resize: none; border: 0; outline: none; background: transparent; color: var(--text);
+                      font: 400 16px/22px var(--font); padding: 9px 0; max-height: 132px; }
+.rcomposer textarea::placeholder { color: var(--text-4); }
+.send, .mic, .vcancel { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; transition: transform .1s var(--ease), background .15s, color .15s; }
+.send { background: var(--text); color: #09090b; }
+.send .i { width: 18px; height: 18px; stroke-width: 2.4; }
+.send:disabled { background: var(--surface-hi); color: var(--text-4); }
+.send:not(:disabled):active, .mic:active, .vcancel:active { transform: scale(.9); }
+.mic { color: var(--text-2); }
+.mic .i { width: 21px; height: 21px; }
+.mic.on { background: var(--red); color: #09090b; }
+.rcomposer.listening { border-color: color-mix(in srgb, var(--red) 55%, transparent); }
+.vcancel { margin-left: -10px; color: var(--text-2); }
+.vcancel .i { width: 16px; height: 16px; }
+.rcomposer[data-voice="laptop"] textarea { display: none; }
+.voicebar { flex: 1; min-width: 0; height: 40px; display: flex; align-items: center; gap: 10px; }
+.voicebar canvas { flex: 1; min-width: 0; height: 28px; }
+.vtimer { font-size: 13px; color: var(--text-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .island .ring, #edge-glow, .reply.running .head .dot, .me .vbars i { animation: none; }
+}
