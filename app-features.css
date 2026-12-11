@@ -1,0 +1,64 @@
+/* A.T.O.M. remote - full-screen settings page, macros, scheduled / queued status, screenshots, undo */
+
+/* status dots */
+.reply.scheduled .head .dot { background: var(--blue); }
+.reply.queued .head .dot { background: var(--amber); }
+
+/* screenshot in the feed */
+.reply .shot { display: block; width: 100%; height: auto; margin-top: 10px; border: 1px solid var(--line);
+  border-radius: var(--r-sm); }
+
+.reply .note.err { color: var(--red); }
+
+/* "22:30" mark on a scheduled command */
+.me .tag { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: 8px; font: 500 12px var(--mono);
+  opacity: .7; white-space: nowrap; }
+.me .tag .i { width: 12px; height: 12px; }
+
+/* macro chips lead the chip row */
+.rchips button.macro { --sq-stroke: color-mix(in srgb, var(--purple) 40%, transparent); color: var(--text); }
+.rchips button.macro .i { width: 12px; height: 12px; }
+
+/* ---- full-screen Settings page (no sheet border, no pull-down, corner X button) ------------ */
+.settings-page { position: fixed; inset: 0; z-index: 85; background: #000000; border: 0; border-radius: 0;
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  animation: sp-fade .18s ease-out; }
+@keyframes sp-fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.sp-head { position: sticky; top: 0; z-index: 5; background: #000000; border-bottom: 1px solid var(--line-subtle);
+  padding: calc(var(--safe-t) + 6px) var(--side) 10px; }
+.sp-head-in { max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+.sp-title { margin: 0; font: 700 24px/1.15 var(--font-display); letter-spacing: -0.025em; color: var(--text); }
+.sp-close { width: 38px; height: 38px; border-radius: 50%; border: 0; box-shadow: none; background: var(--wash-hover);
+  color: var(--text-2); display: flex; align-items: center; justify-content: center; flex: none;
+  transition: transform var(--d-bouncy) var(--spring-bouncy), background-color var(--t-fast), color var(--t-fast); }
+.sp-close:active { transform: scale(.88); background: var(--wash-press); color: var(--text); transition-duration: var(--d-press); }
+.sp-close .i { width: 18px; height: 18px; stroke-width: 2.2; display: block; }
+
+.sp-body { max-width: 560px; margin: 0 auto; padding: 14px var(--side) calc(36px + var(--safe-b)); }
+.sp-body .section-label:first-child { margin-top: 4px; }
+
+/* saved macro cards inside Settings */
+.macro-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 58px;
+  transition: background-color var(--t-fast); }
+.macro-badge { width: 30px; height: 30px; border-radius: 9px; flex: none; display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--purple) 18%, #000000); color: var(--purple); }
+.macro-badge .i { width: 13px; height: 13px; display: block; }
+.macro-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; cursor: pointer; }
+.macro-name { font-size: 15px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.macro-preview { font: 400 12.5px/1.3 var(--mono); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.macro-del { width: 34px; height: 34px; border-radius: 10px; border: 0; box-shadow: none; background: transparent;
+  color: var(--text-3); display: flex; align-items: center; justify-content: center; flex: none;
+  transition: transform var(--d-bouncy) var(--spring-bouncy), background-color var(--t-fast), color var(--t-fast); }
+.macro-del:active { transform: scale(.88); background: color-mix(in srgb, var(--coral) 18%, #000000); color: var(--coral); transition-duration: var(--d-press); }
+.macro-del .i { width: 16px; height: 16px; display: block; }
+
+/* Auto mode row in Settings */
+.auto-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; cursor: pointer; }
+.auto-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.auto-title { font-size: 15.5px; font-weight: 600; color: var(--text); }
+.auto-sub { font-size: 12.5px; color: var(--text-3); line-height: 1.35; }
+
+.row-actions { display: flex; gap: 8px; }
+.row-actions .grow { flex: 1; }
+.help.center { text-align: center; }

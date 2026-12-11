@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Scripts only from this app; data only from the GitHub API (and the optional wss:// direct link via Tailscale).
+     style-src keeps 'unsafe-inline' for the kit's style attributes; nothing inline can run. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://api.github.com wss://*.ts.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>A.T.O.M.</title>
+<meta name="description" content="Tell A.T.O.M. to do something on your laptop.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="A.T.O.M.">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png?v=7fb280ea51">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=7fb280ea51">
+<link rel="stylesheet" href="kit.css?v=7fb280ea51">
+<link rel="stylesheet" href="app.css?v=7fb280ea51">
+<link rel="stylesheet" href="app-features.css?v=7fb280ea51">
+</head>
+<body>
+<div class="ios-blur-fix" aria-hidden="true"></div>
+<canvas id="edge-glow" aria-hidden="true"></canvas>
+<div class="shell">
+  <header class="rtop" id="rtop">
+    <div class="rtop-in">
+      <span class="rtop-side lead"><button class="icon-btn" id="btn-settings" aria-label="Settings"></button></span>
+      <button class="island" id="island" aria-live="polite">
+        <span class="ring" aria-hidden="true"></span>
+        <canvas class="atom-orb" id="atom-orb" width="68" height="68" aria-hidden="true"></canvas>
+        <span class="island-body">
+          <span class="island-title" id="island-title">A.T.O.M.</span>
+          <span class="island-sub" id="island-sub">ROG Zephyrus offline</span>
+          <span class="island-steps" id="island-steps"></span>
+        </span>
+        <span class="island-mark" id="island-mark" aria-hidden="true"></span>
+      </button>
+      <span class="rtop-side trail"></span>
+    </div>
+  </header>
+
+  <main class="feed" id="feed"></main>
+</div>
+
+<footer class="rdock" id="dock">
+  <div class="rdock-in">
+    <div class="jump-bar" id="jump-bar" hidden>
+      <span class="jump-txt">You've scrolled very far up</span>
+      <button type="button" class="jump-btn" id="jump-btn">Jump to bottom</button>
+    </div>
+    <div class="rchips" id="chips"></div>
+    <form class="rcomposer" id="composer" autocomplete="off">
+      <button class="vcancel" id="vcancel" type="button" aria-label="Cancel voice" hidden></button>
+      <textarea id="input" rows="1" placeholder="Ask A.T.O.M. to do something…" aria-label="Command" enterkeyhint="send"></textarea>
+      <div class="voicebar" id="voicebar" hidden><canvas id="wave" aria-hidden="true"></canvas><span class="vtimer mono" id="vtimer">0:00</span></div>
+      <button class="mic" id="mic" type="button" aria-label="Speak a command" hidden></button>
+      <button class="send" id="send" type="submit" aria-label="Send" disabled></button>
+    </form>
+  </div>
+</footer>
+
+<section class="settings-page" id="settings-page" hidden aria-label="Settings">
+  <header class="sp-head">
+    <div class="sp-head-in">
+      <h2 class="sp-title">Settings</h2>
+      <button type="button" class="sp-close" id="settings-close" aria-label="Close settings"></button>
+    </div>
+  </header>
+  <div class="sp-body" id="settings-body"></div>
+</section>
+
+<script src="kit.js?v=7fb280ea51"></script>
+<script src="docsync.js?v=7fb280ea51"></script>
+<script src="signing.js?v=7fb280ea51"></script>
+<script src="direct.js?v=7fb280ea51"></script>
+<script src="voice.js?v=7fb280ea51"></script>
+<script src="app.js?v=7fb280ea51"></script>
+</body>
+</html>
